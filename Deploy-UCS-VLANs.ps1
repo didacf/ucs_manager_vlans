@@ -412,7 +412,7 @@ foreach ($ucsHost in $UcsManagers) {
                 $vlanGroup = Get-UcsFabricNetGroup -Name $VlanGroupName -ErrorAction Stop
 
                 # Check if VLAN is already a member of the group
-                $existingMember = $vlanGroup | Get-UcsFabricPooledVlan -Name $vName -ErrorAction SilentlyContinue
+                $existingMember = $vlanGroup | Get-UcsFabricPooledVlan -Name $vId -ErrorAction SilentlyContinue
 
                 if (-not $existingMember) {
                     if ($DryRun) {
